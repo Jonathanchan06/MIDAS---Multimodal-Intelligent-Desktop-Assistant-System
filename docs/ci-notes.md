@@ -27,3 +27,12 @@ fix. Newest at the bottom.
   (and failed) before the guard ran.
 - **Fix:** the guard also wraps `socket.getaddrinfo`, refusing anything
   but loopback.
+
+### Known, not fixed: two deprecation warnings from TestClient
+- **Symptom:** `2 warnings` at the end of every run, both raised inside
+  `starlette/testclient.py`: "Using `httpx` with `starlette.testclient` is
+  deprecated; install `httpx2`", and an `anyio.abc.BlockingPortal` alias.
+- **Cause:** Starlette 1.6 is moving its test client off `httpx`. Library
+  code, not MIDAS code.
+- **Decision:** leave it. Revisit if a Starlette release turns the warning
+  into an error (the API tests would fail loudly, not silently).
