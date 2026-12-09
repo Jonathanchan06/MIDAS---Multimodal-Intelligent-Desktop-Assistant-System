@@ -1,0 +1,14 @@
+# Tool configuration only — MIDAS isn't packaged; dependencies live in
+# requirements.txt (runtime) and requirements-dev.txt (tests + lint).
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+# CI and a bare local `pytest` run the same set. Run excluded tests on
+# purpose with e.g. `pytest -m model` (the last -m wins).
+addopts = "-m 'not model and not network and not ui'"
+markers = [
+    "model: needs a running Ollama or a GPU",
+    "network: needs the internet",
+    "ui: needs a display",
+]
