@@ -379,7 +379,7 @@ To add a tool:
    it should get an LLM prose pass like the briefing does — a
    `describe_<name>(result) -> str` formatter next to it (plain Python
    string formatting, no LLM call, no hallucination risk).
-2. Import both in `main.py` and add one entry to `TOOL_REGISTRY` with a
+2. Import both in `tools/registry.py` and add one entry to `TOOL_REGISTRY` with a
    unique `"route"` key, plus either `"describe": describe_<name>` or
    `"speak_prose": "<style>"` (a key into `Orchestrator._prose_formatters`
    — add a new prompt + formatter method there for a genuinely new style,

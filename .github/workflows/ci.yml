@@ -1,0 +1,47 @@
+# Lint + unit tests on every PR and every push to main.
+# Hosted runners have no GPU, no Ollama and no display: tests never call a
+# real model or the network and never import the desktop UI (see
+# tests/conftest.py and docs/ci-notes.md). Model evals stay local.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"  # what the dev venv runs
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+
+      - name: Install dependencies (without desktop/audio packages)
+        # Nothing CI tests imports these, and sounddevice can't even import
+        # without PortAudio. Filtering keeps requirements.txt the one list.
+        run: |
+          grep -viE '^(customtkinter|pillow|kokoro-onnx|sounddevice|soundfile)\b' requirements.txt > "$RUNNER_TEMP/requirements-ci.txt"
+          python -m pip install -r "$RUNNER_TEMP/requirements-ci.txt" -r requirements-dev.txt
+
+      - name: Lint
+        run: ruff check . --output-format=github
+
+      - name: Test
+        # The marker filter (not model / network / ui) is in pyproject.toml,
+        # so this is the same command as a local run.
+        run: python -m pytest

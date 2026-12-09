@@ -3,7 +3,9 @@ for scoring a fine-tune Ollama cannot load yet. Prompts come from a dump of
 `extraction_eval.py --cases all --dump-prompts prompts.json`; grade the output with
 `extraction_eval.py --regrade OUT.json` (the MIDAS venv).
 usage: hf_generate.py MODEL_DIR_OR_ID prompts.json out.json"""
-import json, sys, time
+import json
+import sys
+import time
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 

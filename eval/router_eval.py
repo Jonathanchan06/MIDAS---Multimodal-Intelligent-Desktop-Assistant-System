@@ -27,7 +27,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from core.orchestrator import Orchestrator 
-from main import TOOL_REGISTRY  
+from tools.registry import TOOL_REGISTRY  
 
 TEST_CASES_PATH = Path(__file__).parent / "test_cases.json"
 

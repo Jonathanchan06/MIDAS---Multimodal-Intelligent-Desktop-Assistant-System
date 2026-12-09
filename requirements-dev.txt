@@ -1,0 +1,7 @@
+# Tests and lint. Install on top of requirements.txt:
+#   venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+# CI installs these plus requirements.txt minus the desktop/audio
+# packages (see .github/workflows/ci.yml).
+pytest>=8.0
+httpx>=0.27          # FastAPI's TestClient
+ruff==0.17.6         # pinned: new ruff releases can add lint findings

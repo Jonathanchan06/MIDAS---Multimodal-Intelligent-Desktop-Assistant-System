@@ -56,7 +56,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import config  # noqa: E402
 from core.orchestrator import Orchestrator, build_extraction_messages  # noqa: E402
-from main import TOOL_REGISTRY  # noqa: E402
+from tools.registry import TOOL_REGISTRY  # noqa: E402
 from tools.reminders import _parse_datetime, resolve_when  # noqa: E402
 
 CASES_PATH = Path(__file__).parent / "extraction_cases.json"

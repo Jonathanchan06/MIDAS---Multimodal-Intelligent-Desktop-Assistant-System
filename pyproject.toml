@@ -1,0 +1,24 @@
+# Tool configuration only — MIDAS isn't packaged; dependencies live in
+# requirements.txt (runtime) and requirements-dev.txt (tests + lint).
+
+[tool.ruff]
+target-version = "py312"  # README minimum; the dev venv runs 3.13
+
+[tool.ruff.lint]
+# Minimal on purpose: pyflakes (F: undefined names, unused imports, and
+# syntax errors such as committed merge-conflict markers) plus pycodestyle
+# errors (E). No formatter, so line length (E501) is style, not a finding.
+select = ["E", "F"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+# CI and a bare local `pytest` run the same set. Run excluded tests on
+# purpose with e.g. `pytest -m model` (the last -m wins).
+addopts = "-m 'not model and not network and not ui'"
+markers = [
+    "model: needs a running Ollama or a GPU",
+    "network: needs the internet",
+    "ui: needs a display",
+]
