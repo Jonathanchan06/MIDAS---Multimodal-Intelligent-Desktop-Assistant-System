@@ -50,7 +50,7 @@ from tools.wardrobe import (  # noqa: E402
     UPDATE_WARDROBE_ITEM_SCHEMA,
 )
 
-# Keyed like main.TOOL_REGISTRY / the eval cases.
+# Keyed like tools.registry.TOOL_REGISTRY / the eval cases.
 SCHEMAS = {
     "add_reminder": ADD_REMINDER_SCHEMA,
     "delete_reminder": DELETE_REMINDER_SCHEMA,
