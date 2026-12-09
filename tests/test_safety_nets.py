@@ -29,5 +29,5 @@ def test_registry_imports_without_ui_or_audio():
 
     import tools.registry  # noqa: F401
 
-    loaded = {name.split(".")[0] for name in sys.modules}
+    loaded = {name.split(".")[0] for name, module in sys.modules.items() if module is not None}
     assert not loaded & {"ui", "customtkinter", "sounddevice", "kokoro_onnx"}

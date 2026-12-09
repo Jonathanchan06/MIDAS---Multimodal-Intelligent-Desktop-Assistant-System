@@ -3,6 +3,14 @@
 Running log of every CI (and CI-setup) failure: what broke, why, and the
 fix. Newest at the bottom.
 
+## Run it locally (same checks as CI)
+
+```
+venv\Scripts\python.exe -m pip install -r requirements-dev.txt   # once
+venv\Scripts\ruff.exe check .
+venv\Scripts\python.exe -m pytest
+```
+
 ## How CI works
 
 - Workflow: `.github/workflows/ci.yml`, on pushes to `main` and on pull
