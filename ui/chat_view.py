@@ -165,7 +165,7 @@ class ChatView:
             wrap = col * 0.78 - 2 * px if msg.role == "user" else col
             if msg.wrap_width != wrap:
                 msg.lines = wrap_text(msg.text, font, wrap) if msg.text else []
-                msg.width = max((font.measure(l) for l in msg.lines), default=0)
+                msg.width = max((font.measure(line) for line in msg.lines), default=0)
                 msg.wrap_width = wrap
             if msg.role == "time":
                 msg.height = font.metrics("linespace")
